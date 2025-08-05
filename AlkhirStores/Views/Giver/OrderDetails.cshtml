@@ -1,0 +1,86 @@
+﻿@model IEnumerable<AlkhirStores.DTO.CartItems>;
+@{
+    Layout = "_LayoutGiver";
+}
+<div class="bg-light py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-0">
+                <a asp-action="Index">Home</a> <span class="mx-2 mb-0">/</span>
+                <strong class="text-black">The Required Products</strong>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="site-section">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="table-responsive m-t-20 no-wrap">
+                <table class="table vm no-th-brd pro-of-month">
+                        <thead>
+                            <tr>
+                                <th class="product-thumbnail">Id</th>
+                                <th class="product-thumbnail">Image</th>
+                                <th class="product-name">Product</th>
+                                <th class="product-quantity">Quantity</th>
+                                <th class="product-quantity">Net Price</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@item.Products.ItemId</td>
+                                    <td class="product-thumbnail">
+                                        <img src="@item.Products.ImagePath" alt="Image" class="img-fluid">
+                                    </td>
+                                    <td class="product-name">
+                                        <h2 class="h5 text-black">@item.Products.Name</h2>
+                                    </td>
+                                    <td>@item.items.Quantity</td>
+                                    <td>@item.items.NetAmount</td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+        </div>
+        @if (Model.Count() > 0)
+        {
+            <div class="col-12 grid-margin stretch-card">
+                <div class="card">
+                    <div class="card-body">
+                        <h4 class="card-title">Give This Order</h4>
+                        <p class="card-description">
+                            Please fill Out All Required Information
+                        </p>
+                        <form class="forms-sample" asp-action="OrderGiving" method="post">
+                            <div class="form-group">
+                                <label >Amount</label>
+                                <input type="text" class="form-control" name="amount" value="@Model.Sum(x=>x.items.NetAmount)" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label >Visa Card number</label>
+                                <input type="text" maxlength="16" class="form-control" name="visa">
+                            </div>
+                            <div class="form-group">
+                                <label >CVV2</label>
+                                <input type="password" class="form-control" name="cvv">
+                            </div>
+                            
+                           
+                            <div class="form-group">
+                                <label for="exampleInputCity1">Card Expire Date</label>
+                                <input type="date" min="2023-08-24" class="form-control" name="date">
+                            </div>
+                            <button type="submit" class="btn btn-primary mr-2">Submit</button>
+                            <a class="btn btn-light" asp-action="Index">Cancel</a>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

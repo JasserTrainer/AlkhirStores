@@ -1,0 +1,31 @@
+﻿@model AlkhirStores.Models.User;
+@{
+    Layout = "_LayoutGiver";
+}
+<div class="col-12 grid-margin stretch-card">
+    <div class="card">
+        <div class="card-body">
+            <h4 class="card-title">Profile</h4>
+            <p class="card-description">
+                Profile
+            </p>
+            <form class="forms-sample" asp-action="UpdateInfo" method="post">
+                <input type="text" class="form-control" name="id" value="@Model.UserId" readonly hidden>
+                <div class="form-group">
+                    <label>Firstname</label>
+                    <input type="text" class="form-control" name="firstname" value="@Model.FirstName">
+                </div>
+                <div class="form-group">
+                    <label>Last Date</label>
+                    <input type="text" maxlength="16" class="form-control" name="lastname" value="@Model.LastName">
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" class="form-control" name="Phone" value="@Model.PhoneNumber">
+                </div>
+                <button type="submit" class="btn btn-primary mr-2">Update</button>
+                <a class="btn btn-light" asp-action="Index">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>

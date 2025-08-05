@@ -1,0 +1,61 @@
+﻿@model IEnumerable<AlkhirStores.Models.Items>;
+@{
+    Layout = "_LayoutAdmin";
+}
+<div class="bg-light py-3">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12 mb-0">
+                <a asp-action="Index">Home</a> <span class="mx-2 mb-0">/</span>
+                <strong class="text-black">The  Products</strong>
+            </div>
+        </div>
+    </div>
+</div>
+<a asp-action="CreateProduct" class="buy-now btn btn-sm height-auto px-4 py-3 btn-primary">New Product</a>
+<br />
+<br />
+<br />
+<div class="site-section">
+    <div class="container">
+        <div class="row mb-5">
+
+            <div class="table-responsive m-t-20 no-wrap">
+                <table class="table vm no-th-brd pro-of-month">
+                    <thead>
+                        <tr>
+                            <th class="product-thumbnail">Id</th>
+                            <th class="product-thumbnail">Image</th>
+                            <th class="product-name">Product</th>
+                            <th class="product-quantity">Quantity</th>
+                            <th class="product-quantity">Net Price</th>
+                            <th class="product-quantity" colspan="2">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>@item.ItemId</td>
+                                <td class="product-thumbnail">
+                                    <img src="@item.ImagePath" alt="Image" class="img-fluid" width="160" height="120">
+                                </td>
+                                <td class="product-name">
+                                    <h2 class="h5 text-black">@item.Name</h2>
+                                </td>
+                                <td>@item.Quantity</td>
+                                <td>@item.Price</td>
+                                <td colspan="2">
+                                    <p><a asp-action="UpdateProduct" asp-route-Id="@item.ItemId" class="buy-now btn btn-sm height-auto px-4 py-3 btn-primary">Update</a></p>
+                                    <p><a asp-action="DeleteProduct" asp-route-Id="@item.ItemId" class="buy-now btn btn-sm height-auto px-4 py-3 btn-danger">Remove</a></p>
+                                </td>
+                            </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+    </div>
+</div>
